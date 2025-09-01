@@ -13,7 +13,7 @@ const token = authData ? authData.accessToken : null;
 //   : null;
 
 const tokenAxiosInstance = axios.create({
-  baseURL: "https://boidekho.onrender.com/api/v1/boikini",
+  baseURL: process.env.REACT_APP_base_url,
   headers: { Authorization: token },
 });
 

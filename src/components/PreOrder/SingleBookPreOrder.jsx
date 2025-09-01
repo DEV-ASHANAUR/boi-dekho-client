@@ -97,7 +97,7 @@ const SingleBookPreOrder = ({ book }) => {
             <Link to="">{author}</Link>
           </div>
           <div className="product-price">
-            <del>$ {price}</del> &nbsp;<span> $ {newPrice}</span>
+            <del>৳ {price}</del> &nbsp;<span> ৳ {newPrice}</span>
           </div>
         </div>
         <div className="cart-btn text-center mt-3">

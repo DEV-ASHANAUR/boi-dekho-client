@@ -43,7 +43,7 @@ export default function ViewBook() {
     { field: "bookTitle", headerName: "Book Title", width: 150 },
     { field: "publisher", headerName: "publisher", width: 150 },
     { field: "categories", headerName: "category", width: 150 },
-    { field: "price", headerName: "Price (tk)", width: 100 },
+    { field: "price", headerName: "Price (৳)", width: 100 },
     { field: "quantity", headerName: "Available", width: 100 },
     {
       field: "actions",

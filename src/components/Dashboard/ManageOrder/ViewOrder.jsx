@@ -52,7 +52,7 @@ export default function ViewOrder() {
     },
     { field: "paymentMethod", headerName: "Payment Method", width: 170 },
     { field: "payment", headerName: "Payment", width: 80 },
-    { field: "total", headerName: "Total Price(tk)", width: 100 },
+    { field: "total", headerName: "Total Price(৳)", width: 100 },
     { field: "status", headerName: "Status", width: 100 },
     {
       field: "actions",
