@@ -1,0 +1,20 @@
+# Development Dockerfile for React application using Yarn
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json yarn.lock* ./
+
+# Install all dependencies using yarn
+RUN yarn install --frozen-lockfile --network-timeout 1000000
+
+# Copy source code
+COPY . .
+
+# Expose port 3000
+EXPOSE 3000
+
+# Start development server
+CMD ["yarn", "start"] 

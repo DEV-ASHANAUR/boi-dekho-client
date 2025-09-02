@@ -1,0 +1,85 @@
+version: "3.8"
+
+services:
+  # Development service
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    # Volumes removed to avoid node_modules conflicts
+    # For development with hot reload, use local npm start instead
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      # Firebase Environment Variables
+      - REACT_APP_apiKey=${REACT_APP_apiKey}
+      - REACT_APP_authDomain=${REACT_APP_authDomain}
+      - REACT_APP_projectId=${REACT_APP_projectId}
+      - REACT_APP_storageBucket=${REACT_APP_storageBucket}
+      - REACT_APP_messagingSenderId=${REACT_APP_messagingSenderId}
+      - REACT_APP_appId=${REACT_APP_appId}
+      - REACT_APP_base_url=${REACT_APP_base_url}
+      - REACT_APP_base_url=${REACT_APP_base_url}
+    stdin_open: true
+    tty: true
+    profiles:
+      - dev
+
+  # Development service with Yarn (alternative)
+  app-dev-yarn:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev.yarn
+    ports:
+      - "3001:3000"
+    # Volumes removed to avoid node_modules conflicts
+    # For development with hot reload, use local npm start instead
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      # Firebase Environment Variables
+      - REACT_APP_apiKey=${REACT_APP_apiKey}
+      - REACT_APP_authDomain=${REACT_APP_authDomain}
+      - REACT_APP_projectId=${REACT_APP_projectId}
+      - REACT_APP_storageBucket=${REACT_APP_storageBucket}
+      - REACT_APP_messagingSenderId=${REACT_APP_messagingSenderId}
+      - REACT_APP_appId=${REACT_APP_appId}
+      - REACT_APP_base_url=${REACT_APP_base_url}
+    stdin_open: true
+    tty: true
+    profiles:
+      - dev-yarn
+
+  # Production service
+  app-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    profiles:
+      - prod
+
+  # Production service with custom port
+  app-prod-custom:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    profiles:
+      - prod-custom
+
+networks:
+  default:
+    driver: bridge
