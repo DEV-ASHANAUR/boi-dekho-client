@@ -1,0 +1,22 @@
+name: Athena code scan
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scan the pushed commit
+        env:
+          ATHENA_ACA_API_URL: ${{ vars.ATHENA_ACA_API_URL }}
+          ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
+          GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        run: npx --yes athena-aca@0.1.4 ci scan --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate sast=high,secrets=high,iac=high,sca=high
