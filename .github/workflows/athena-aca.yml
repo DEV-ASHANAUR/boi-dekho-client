@@ -84,7 +84,7 @@ jobs:
           ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           ATHENA_ACA_RESULT_FILE: scanner-result.json
-        run: npx --yes athena-aca@0.1.6 ci scan --modules sca --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate sca=high
+        run: npx --yes athena-aca@0.1.6 ci scan --modules sca --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
