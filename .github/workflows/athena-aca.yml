@@ -7,16 +7,102 @@ on:
     branches:
       - main
 jobs:
-  scan:
+  sast:
+    name: SAST
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Scan the pushed commit
+      - name: SAST
         env:
           ATHENA_ACA_API_URL: ${{ vars.ATHENA_ACA_API_URL }}
           ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
-        run: npx --yes athena-aca@0.1.5 ci scan --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate sast=high,secrets=high,iac=high,sca=high
+          ATHENA_ACA_RESULT_FILE: scanner-result.json
+        run: npx --yes athena-aca@0.1.6 ci scan --modules sast --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate sast=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: athena-aca-sast
+          path: scanner-result.json
+          if-no-files-found: ignore
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Secrets
+        env:
+          ATHENA_ACA_API_URL: ${{ vars.ATHENA_ACA_API_URL }}
+          ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
+          GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          ATHENA_ACA_RESULT_FILE: scanner-result.json
+        run: npx --yes athena-aca@0.1.6 ci scan --modules secrets --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate secrets=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: athena-aca-secrets
+          path: scanner-result.json
+          if-no-files-found: ignore
+  iac:
+    name: IaC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: IaC
+        env:
+          ATHENA_ACA_API_URL: ${{ vars.ATHENA_ACA_API_URL }}
+          ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
+          GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          ATHENA_ACA_RESULT_FILE: scanner-result.json
+        run: npx --yes athena-aca@0.1.6 ci scan --modules iac --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate iac=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: athena-aca-iac
+          path: scanner-result.json
+          if-no-files-found: ignore
+  sca:
+    name: SCA
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: SCA
+        env:
+          ATHENA_ACA_API_URL: ${{ vars.ATHENA_ACA_API_URL }}
+          ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
+          GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          ATHENA_ACA_RESULT_FILE: scanner-result.json
+        run: npx --yes athena-aca@0.1.6 ci scan --modules sca --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate sca=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: athena-aca-sca
+          path: scanner-result.json
+          if-no-files-found: ignore
+  summary:
+    name: Summary
+    needs: [sast, secrets, iac, sca]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: athena-aca-*
+          path: results
+      - name: Summary
+        run: npx --yes athena-aca@0.1.6 ci summary results
