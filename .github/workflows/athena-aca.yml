@@ -21,7 +21,7 @@ jobs:
           ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           ATHENA_ACA_RESULT_FILE: scanner-result.json
-        run: npx --yes athena-aca@0.1.6 ci scan --modules sast --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate sast=high
+        run: npx --yes athena-aca@0.1.7 ci scan --modules sast --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate sast=high
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,7 +42,7 @@ jobs:
           ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           ATHENA_ACA_RESULT_FILE: scanner-result.json
-        run: npx --yes athena-aca@0.1.6 ci scan --modules secrets --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate secrets=high
+        run: npx --yes athena-aca@0.1.7 ci scan --modules secrets --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate secrets=high
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,7 +63,7 @@ jobs:
           ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           ATHENA_ACA_RESULT_FILE: scanner-result.json
-        run: npx --yes athena-aca@0.1.6 ci scan --modules iac --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate iac=high
+        run: npx --yes athena-aca@0.1.7 ci scan --modules iac --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" --gate iac=high
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -84,7 +84,7 @@ jobs:
           ATHENA_ACA_API_KEY: ${{ secrets.ATHENA_ACA_API_KEY }}
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           ATHENA_ACA_RESULT_FILE: scanner-result.json
-        run: npx --yes athena-aca@0.1.6 ci scan --modules sca --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}"
+        run: npx --yes athena-aca@0.1.7 ci scan --modules sca --branch "${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}" --commit-sha "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -105,4 +105,4 @@ jobs:
           pattern: athena-aca-*
           path: results
       - name: Summary
-        run: npx --yes athena-aca@0.1.6 ci summary results
+        run: npx --yes athena-aca@0.1.7 ci summary results
